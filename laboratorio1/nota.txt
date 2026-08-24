@@ -1,0 +1,376 @@
+ipconfig es un comando de Windows que sirve para consultar y administrar la configuración de red de una computadora.
+
+Principalmente te permite ver datos como:
+
+La dirección IP de tu computadora.
+La máscara de subred.
+La puerta de enlace predeterminada (normalmente el router).
+La configuración de DNS.
+Información sobre los adaptadores de red, como Wi-Fi o Ethernet.
+Ejemplos de ipconfig
+1. Ver la configuración básica
+Abre CMD (Símbolo del sistema) y escribe:
+
+ipconfig
+
+
+
+
+
+Podrías obtener algo parecido a:
+
+Adaptador de LAN inalámbrica Wi-Fi:
+
+   Dirección IPv4. . . . . . . . . . : 192.168.1.25
+   Máscara de subred . . . . . . . . : 255.255.255.0
+   Puerta de enlace predeterminada . : 192.168.1.1
+
+
+
+
+
+Esto significa, por ejemplo, que:
+
+192.168.1.25 → IP de tu computadora dentro de la red.
+255.255.255.0 → máscara de subred.
+192.168.1.1 → dirección del router.
+2. Ver información más detallada
+ipconfig /all
+
+
+
+
+
+Muestra información adicional, como:
+
+Dirección física (MAC).
+Servidores DNS.
+DHCP.
+Dirección IPv4 e IPv6.
+Estado de los adaptadores.
+3. Renovar la dirección IP
+Si tienes problemas para conectarte a la red, puedes utilizar:
+
+ipconfig /release
+
+
+
+
+
+Esto libera la dirección IP obtenida por DHCP.
+
+Después:
+
+ipconfig /renew
+
+
+
+
+
+Windows intentará obtener una nueva dirección IP del servidor DHCP, normalmente tu router.
+
+4. Limpiar la caché DNS
+ipconfig /flushdns
+
+
+
+
+
+Esto elimina las entradas almacenadas en la caché DNS.
+
+Por ejemplo, puede ser útil si puedes navegar a algunos sitios pero Windows parece estar resolviendo incorrectamente un dominio.
+
+5. Ver la caché DNS
+ipconfig /displaydns
+
+
+
+
+
+Muestra los registros DNS que Windows tiene almacenados temporalmente.
+
+Ejemplo práctico
+Supongamos que tu computadora tiene:
+
+IPv4:       192.168.1.20
+Máscara:    255.255.255.0
+Gateway:    192.168.1.1
+
+
+
+
+
+Tu computadora está dentro de la red 192.168.1.0/24, y el router está en 192.168.1.1.
+
+Si ejecutas:
+
+ipconfig /all
+
+
+
+
+
+puedes investigar, por ejemplo, por qué tu PC no tiene Internet, comprobando si tiene una IP, gateway y servidores DNS configurados correctamente.
+
+En resumen: ipconfig es una herramienta básica para ver y solucionar problemas de configuración de red en Windows.
+
+
+
+Dijiste:
+image.png
+
+desmenusame los datos o informaciones  de esta imagen que te paso
+
+ChatGPT dijo:
+Claro. Vamos a desmenuzar la información de tu ipconfig línea por línea para que entiendas qué significa cada dato.
+
+1. Tu adaptador Wi-Fi está conectado
+La parte más importante de tu imagen es:
+
+Adaptador de LAN inalámbrica Wi-Fi:
+
+   Sufijo DNS específico para la conexión. :
+   Vínculo: dirección IPv6 local. . . . . : fe80::2e3d:ead:cb13:2cfc%5
+   Dirección IPv4. . . . . . . . . . . . : 192.168.18.172
+   Máscara de subred . . . . . . . . . . : 255.255.255.0
+   Puerta de enlace predeterminada . . . : 192.168.18.1
+
+
+
+
+Vamos dato por dato:
+
+Dato	Tu valor	¿Qué significa?
+IPv4	192.168.18.172	Es la dirección de tu computadora dentro de la red
+Máscara de subred	255.255.255.0	Indica qué parte de la IP corresponde a la red
+Puerta de enlace	192.168.18.1	Normalmente es tu router
+IPv6 local	fe80::2e3d:ead:cb13:2cfc%5	Dirección IPv6 utilizada localmente
+Sufijo DNS	Vacío	No tienes un sufijo DNS específico configurado
+
+
+
+
+2. ¿Qué significa 192.168.18.172?
+Esta es la IP privada de tu computadora dentro de tu red local.
+
+Podemos separarla así:
+
+192.168.18.172
+│    │    │ │
+│    │    │ └── Tu dispositivo
+│    │    └──── Subred
+│    └───────── Red
+└────────────── Red privada
+
+
+
+
+En tu caso, otros dispositivos de la misma red podrían tener direcciones como:
+
+192.168.18.10
+192.168.18.20
+192.168.18.100
+192.168.18.172  ← tu computadora
+192.168.18.200
+
+
+
+
+No significa que 172 sea necesariamente el número de tu computadora de forma permanente. El router puede asignar otra IP posteriormente mediante DHCP.
+
+3. ¿Qué significa 255.255.255.0?
+Es la máscara de subred.
+
+En tu caso:
+
+IP:       192.168.18.172
+Máscara:  255.255.255.0
+
+
+
+
+Esto normalmente corresponde a una red:
+
+192.168.18.0/24
+
+
+
+
+En términos sencillos, significa que los dispositivos de esa red normalmente utilizan:
+
+192.168.18.x
+
+
+
+
+Por ejemplo:
+
+192.168.18.1     ← router
+192.168.18.50    ← teléfono
+192.168.18.100   ← otro dispositivo
+192.168.18.172   ← tu PC
+
+
+
+
+4. ¿Qué es 192.168.18.1?
+Esta es probablemente la información más importante después de tu IP:
+
+Puerta de enlace predeterminada: 192.168.18.1
+
+
+
+
+La puerta de enlace predeterminada es normalmente el router.
+
+Puedes imaginarlo así:
+
+              INTERNET
+                  │
+                  │
+          ┌───────▼───────┐
+          │     ROUTER    │
+          │ 192.168.18.1  │
+          └───────┬───────┘
+                  │
+          ┌───────┴────────┐
+          │                │
+   ┌──────▼──────┐   ┌─────▼─────┐
+   │ Tu PC       │   │ Teléfono  │
+   │192.168.18.172│  │192.168.18.x│
+   └─────────────┘   └───────────┘
+
+
+
+
+Cuando tu computadora quiere comunicarse con Internet, normalmente envía el tráfico al router 192.168.18.1.
+
+5. ¿Qué significa el IPv6?
+Tienes:
+
+fe80::2e3d:ead:cb13:2cfc%5
+
+
+
+
+Esta es una dirección IPv6 de enlace local.
+
+El prefijo:
+
+fe80::
+
+
+
+
+es característico de las direcciones IPv6 link-local.
+
+No es equivalente a una IP pública de Internet. Se utiliza principalmente para comunicaciones dentro del enlace/red local.
+
+El %5 al final identifica la interfaz de red que Windows está utilizando para esa dirección.
+
+Para empezar a aprender redes, puedes concentrarte primero en:
+
+IPv4:       192.168.18.172
+Máscara:    255.255.255.0
+Gateway:    192.168.18.1
+
+
+
+
+6. ¿Por qué aparecen tantos adaptadores?
+En tu pantalla aparecen:
+
+Ethernet
+Adaptador de Ethernet Ethernet:
+
+Estado de los medios: medios desconectados
+
+
+
+
+Esto significa que Windows tiene un adaptador Ethernet, pero no está conectado mediante cable de red.
+
+Local Area Connection* 8
+Estado de los medios: medios desconectados
+
+
+
+
+Es otro adaptador de red virtual que Windows tiene registrado, pero actualmente está desconectado.
+
+Local Area Connection* 10
+Igualmente:
+
+Estado de los medios: medios desconectados
+
+
+
+
+Otro adaptador virtual que no está conectado actualmente.
+
+Wi-Fi
+Este es el que sí está funcionando:
+
+Adaptador de LAN inalámbrica Wi-Fi:
+
+
+
+
+Y contiene:
+
+IPv4:       192.168.18.172
+Máscara:    255.255.255.0
+Gateway:    192.168.18.1
+
+
+
+
+Por lo tanto, tu computadora está conectada a la red mediante Wi-Fi.
+
+Bluetooth Network Connection
+También aparece:
+
+Adaptador de Ethernet Bluetooth Network Connection:
+
+Estado de los medios: medios desconectados
+
+
+
+
+Es el adaptador de red asociado a Bluetooth y actualmente no está conectado como interfaz de red.
+
+7. Resumen de TU configuración
+Según la imagen:
+
+┌───────────────────────────────────┐
+│        TU COMPUTADORA              │
+│                                   │
+│ Conexión: Wi-Fi                   │
+│                                   │
+│ IPv4:       192.168.18.172        │
+│ Máscara:    255.255.255.0         │
+│ Gateway:    192.168.18.1          │
+│ IPv6 local: fe80::...%5            │
+└─────────────────┬─────────────────┘
+                  │
+                  │ Wi-Fi
+                  ▼
+        ┌───────────────────┐
+        │      ROUTER       │
+        │   192.168.18.1    │
+        └─────────┬─────────┘
+                  │
+                  ▼
+               INTERNET
+
+
+
+
+Lo más importante que puedes aprender de esta imagen
+Tu PC: 192.168.18.172
+Tu red: 192.168.18.0/24
+Tu router/gateway: 192.168.18.1
+Conexión activa: Wi-Fi
+Ethernet: desconectado
+
+Y un detalle importante: 192.168.18.172 es una IP privada, no es la IP pública con la que tu conexión aparece directamente en Internet.
