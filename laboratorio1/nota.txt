@@ -1,376 +1,459 @@
-ipconfig es un comando de Windows que sirve para consultar y administrar la configuración de red de una computadora.
+1. ipconfig
+¿Qué es?
 
-Principalmente te permite ver datos como:
+ipconfig significa IP Configuration. Permite consultar la configuración de red de una computadora con Windows.
 
-La dirección IP de tu computadora.
-La máscara de subred.
-La puerta de enlace predeterminada (normalmente el router).
-La configuración de DNS.
-Información sobre los adaptadores de red, como Wi-Fi o Ethernet.
-Ejemplos de ipconfig
-1. Ver la configuración básica
-Abre CMD (Símbolo del sistema) y escribe:
+¿Para qué sirve?
 
+Permite conocer:
+
+Dirección IPv4.
+Máscara de subred.
+Puerta de enlace.
+Configuración DNS.
+Información de los adaptadores de red.
+Renovar o liberar una dirección IP.
+Limpiar la caché DNS.
+
+Ejemplo básico
 ipconfig
 
+Ejemplo de resultado
+Adaptador de Ethernet:
 
+   Dirección IPv4 . . . . . . . . : 192.168.1.25
+   Máscara de subred . . . . . . : 255.255.255.0
+   Puerta de enlace predeterminada : 192.168.1.1
+Comandos importantes
 
-
-
-Podrías obtener algo parecido a:
-
-Adaptador de LAN inalámbrica Wi-Fi:
-
-   Dirección IPv4. . . . . . . . . . : 192.168.1.25
-   Máscara de subred . . . . . . . . : 255.255.255.0
-   Puerta de enlace predeterminada . : 192.168.1.1
-
-
-
-
-
-Esto significa, por ejemplo, que:
-
-192.168.1.25 → IP de tu computadora dentro de la red.
-255.255.255.0 → máscara de subred.
-192.168.1.1 → dirección del router.
-2. Ver información más detallada
 ipconfig /all
 
-
-
-
-
-Muestra información adicional, como:
-
-Dirección física (MAC).
-Servidores DNS.
-DHCP.
-Dirección IPv4 e IPv6.
-Estado de los adaptadores.
-3. Renovar la dirección IP
-Si tienes problemas para conectarte a la red, puedes utilizar:
+Muestra información detallada de todos los adaptadores de red.
 
 ipconfig /release
 
-
-
-
-
-Esto libera la dirección IP obtenida por DHCP.
-
-Después:
+Libera la dirección IP obtenida mediante DHCP.
 
 ipconfig /renew
 
+Solicita una nueva dirección IP al servidor DHCP.
 
-
-
-
-Windows intentará obtener una nueva dirección IP del servidor DHCP, normalmente tu router.
-
-4. Limpiar la caché DNS
 ipconfig /flushdns
 
-
-
-
-
-Esto elimina las entradas almacenadas en la caché DNS.
-
-Por ejemplo, puede ser útil si puedes navegar a algunos sitios pero Windows parece estar resolviendo incorrectamente un dominio.
-
-5. Ver la caché DNS
-ipconfig /displaydns
-
-
-
-
-
-Muestra los registros DNS que Windows tiene almacenados temporalmente.
+Limpia la caché DNS.
 
 Ejemplo práctico
-Supongamos que tu computadora tiene:
 
-IPv4:       192.168.1.20
-Máscara:    255.255.255.0
-Gateway:    192.168.1.1
+Si una computadora está conectada al Wi-Fi pero no tiene Internet:
 
+ipconfig
 
+Primero se puede comprobar si tiene una dirección IP válida y cuál es su puerta de enlace.
 
+2. ping
 
+¿Qué es?
 
-Tu computadora está dentro de la red 192.168.1.0/24, y el router está en 192.168.1.1.
+ping permite comprobar si existe comunicación entre nuestra computadora y otro dispositivo o servidor.
 
-Si ejecutas:
+¿Para qué sirve?
 
-ipconfig /all
+Se utiliza para comprobar:
 
+Conectividad.
+Latencia.
+Pérdida de paquetes.
+Comunicación con el router.
+Comunicación con servidores.
 
+Ejemplo
+ping google.com
 
+También podemos utilizar una dirección IP:
 
+ping 8.8.8.8
 
-puedes investigar, por ejemplo, por qué tu PC no tiene Internet, comprobando si tiene una IP, gateway y servidores DNS configurados correctamente.
+Ejemplo de resultado
+Respuesta desde 8.8.8.8:
+bytes=32 tiempo=15ms TTL=117
+Información importante
 
-En resumen: ipconfig es una herramienta básica para ver y solucionar problemas de configuración de red en Windows.
+bytes=32
 
+Tamaño del paquete enviado.
 
+tiempo=15ms
 
-Dijiste:
-image.png
+Tiempo aproximado que tarda el paquete en ir y regresar.
 
-desmenusame los datos o informaciones  de esta imagen que te paso
+TTL=117
 
-ChatGPT dijo:
-Claro. Vamos a desmenuzar la información de tu ipconfig línea por línea para que entiendas qué significa cada dato.
+Time To Live. Es un valor utilizado para limitar la cantidad de saltos que puede realizar un paquete.
 
-1. Tu adaptador Wi-Fi está conectado
-La parte más importante de tu imagen es:
+Ejemplo práctico
 
-Adaptador de LAN inalámbrica Wi-Fi:
+Comprobar comunicación con el router:
 
-   Sufijo DNS específico para la conexión. :
-   Vínculo: dirección IPv6 local. . . . . : fe80::2e3d:ead:cb13:2cfc%5
-   Dirección IPv4. . . . . . . . . . . . : 192.168.18.172
-   Máscara de subred . . . . . . . . . . : 255.255.255.0
-   Puerta de enlace predeterminada . . . : 192.168.18.1
+ping 192.168.1.1
 
+Comprobar conexión con Internet:
 
+ping 8.8.8.8
 
+3. tracert
 
-Vamos dato por dato:
+¿Qué es?
 
-Dato	Tu valor	¿Qué significa?
-IPv4	192.168.18.172	Es la dirección de tu computadora dentro de la red
-Máscara de subred	255.255.255.0	Indica qué parte de la IP corresponde a la red
-Puerta de enlace	192.168.18.1	Normalmente es tu router
-IPv6 local	fe80::2e3d:ead:cb13:2cfc%5	Dirección IPv6 utilizada localmente
-Sufijo DNS	Vacío	No tienes un sufijo DNS específico configurado
+tracert significa Trace Route.
 
+Permite conocer los diferentes dispositivos o saltos que atraviesan los paquetes desde nuestra computadora hasta un destino.
 
+¿Para qué sirve?
 
+Es útil para:
 
-2. ¿Qué significa 192.168.18.172?
-Esta es la IP privada de tu computadora dentro de tu red local.
+Analizar una ruta de red.
+Detectar dónde puede existir un problema.
+Ver la cantidad de saltos.
+Analizar la latencia entre diferentes puntos.
 
-Podemos separarla así:
+Ejemplo
+tracert google.com
 
-192.168.18.172
-│    │    │ │
-│    │    │ └── Tu dispositivo
-│    │    └──── Subred
-│    └───────── Red
-└────────────── Red privada
+También:
 
+tracert 8.8.8.8
+Ejemplo de resultado
+1    1 ms    1 ms    1 ms    192.168.1.1
+2    8 ms    7 ms    9 ms    ...
+3   15 ms   14 ms   15 ms    ...
+4   20 ms   21 ms   19 ms    ...
 
+Cada número representa un salto (hop).
 
+Ejemplo de recorrido
+Computadora
+     |
+     v
+  Router
+     |
+     v
+Proveedor de Internet
+     |
+     v
+   Router
+     |
+     v
+   Router
+     |
+     v
+   Servidor
 
-En tu caso, otros dispositivos de la misma red podrían tener direcciones como:
+4. netstat
 
-192.168.18.10
-192.168.18.20
-192.168.18.100
-192.168.18.172  ← tu computadora
-192.168.18.200
+¿Qué es?
 
+netstat significa Network Statistics.
 
+Permite consultar información sobre las conexiones de red y los puertos utilizados por la computadora.
 
+¿Para qué sirve?
 
-No significa que 172 sea necesariamente el número de tu computadora de forma permanente. El router puede asignar otra IP posteriormente mediante DHCP.
+Permite observar:
 
-3. ¿Qué significa 255.255.255.0?
-Es la máscara de subred.
+Conexiones activas.
+Puertos abiertos.
+Puertos en escucha.
+Direcciones remotas.
+Estado de las conexiones.
+Procesos asociados a conexiones.
+Ejemplo básico
+netstat
+Comando recomendado
+netstat -ano
+Significado de los parámetros
+-a
 
-En tu caso:
+Muestra todas las conexiones y puertos en escucha.
 
-IP:       192.168.18.172
-Máscara:  255.255.255.0
+-n
 
+Muestra las direcciones y puertos de forma numérica.
 
+-o
 
+Muestra el PID del proceso asociado a la conexión.
 
-Esto normalmente corresponde a una red:
+Ejemplo
+TCP    0.0.0.0:443    0.0.0.0:0    LISTENING    1234
 
-192.168.18.0/24
+El número:
 
+1234
 
+es el PID del proceso.
 
+Podemos identificar el proceso con:
 
-En términos sencillos, significa que los dispositivos de esa red normalmente utilizan:
+tasklist | findstr 1234
 
-192.168.18.x
+5. nslookup
 
+¿Qué es?
 
+nslookup significa Name Server Lookup.
 
+Se utiliza para consultar información relacionada con DNS.
+
+¿Qué es DNS?
+
+DNS significa:
+
+Domain Name System
+
+Su función principal es traducir nombres de dominio a direcciones IP.
 
 Por ejemplo:
 
-192.168.18.1     ← router
-192.168.18.50    ← teléfono
-192.168.18.100   ← otro dispositivo
-192.168.18.172   ← tu PC
+google.com
+     |
+     v
+    DNS
+     |
+     v
+142.250.xxx.xxx
+Ejemplo
+nslookup google.com
+Consultar utilizando un DNS específico
+nslookup google.com 8.8.8.8
 
+En este caso estamos realizando la consulta utilizando el servidor DNS:
 
+8.8.8.8
 
+¿Para qué sirve?
 
-4. ¿Qué es 192.168.18.1?
-Esta es probablemente la información más importante después de tu IP:
+Es muy útil para diagnosticar problemas relacionados con:
 
-Puerta de enlace predeterminada: 192.168.18.1
+DNS.
+Páginas web.
+Dominios.
+Resolución de nombres.
 
+6. arp
 
+¿Qué es?
 
+arp significa Address Resolution Protocol.
 
-La puerta de enlace predeterminada es normalmente el router.
+Permite consultar la relación entre direcciones IP y direcciones MAC dentro de una red local.
 
-Puedes imaginarlo así:
+IP vs MAC
 
-              INTERNET
-                  │
-                  │
-          ┌───────▼───────┐
-          │     ROUTER    │
-          │ 192.168.18.1  │
-          └───────┬───────┘
-                  │
-          ┌───────┴────────┐
-          │                │
-   ┌──────▼──────┐   ┌─────▼─────┐
-   │ Tu PC       │   │ Teléfono  │
-   │192.168.18.172│  │192.168.18.x│
-   └─────────────┘   └───────────┘
+Ejemplo de IP:
 
+192.168.1.20
 
+Ejemplo de MAC:
 
+A4-5E-60-12-34-56
 
-Cuando tu computadora quiere comunicarse con Internet, normalmente envía el tráfico al router 192.168.18.1.
+La IP identifica al dispositivo dentro de la red mediante direccionamiento IP.
 
-5. ¿Qué significa el IPv6?
-Tienes:
+La MAC identifica la interfaz de red a nivel de enlace.
 
-fe80::2e3d:ead:cb13:2cfc%5
+Ejemplo
+arp -a
+Ejemplo de resultado
+Interface: 192.168.1.25
 
+Internet Address      Physical Address
+192.168.1.1           aa-bb-cc-dd-ee-ff
+192.168.1.10          11-22-33-44-55-66
 
+¿Para qué sirve?
 
+Puede utilizarse para:
 
-Esta es una dirección IPv6 de enlace local.
+Consultar dispositivos conocidos de la red local.
+Relacionar IP con MAC.
+Diagnosticar problemas de comunicación.
+Investigar posibles conflictos de IP.
 
-El prefijo:
+7. route
 
-fe80::
+¿Qué es?
 
+route permite consultar y modificar la tabla de enrutamiento de Windows.
 
+La tabla de rutas indica al sistema por dónde debe enviar los paquetes para llegar a diferentes redes.
 
+Ver la tabla de rutas
+route print
 
-es característico de las direcciones IPv6 link-local.
+Ejemplo
+0.0.0.0    0.0.0.0    192.168.1.1
 
-No es equivalente a una IP pública de Internet. Se utiliza principalmente para comunicaciones dentro del enlace/red local.
+La ruta:
 
-El %5 al final identifica la interfaz de red que Windows está utilizando para esa dirección.
+0.0.0.0
 
-Para empezar a aprender redes, puedes concentrarte primero en:
+representa cualquier destino que no tenga una ruta más específica.
 
-IPv4:       192.168.18.172
-Máscara:    255.255.255.0
-Gateway:    192.168.18.1
+La dirección:
 
+192.168.1.1
 
+representaría el gateway utilizado.
 
+Agregar una ruta
+route add 10.0.0.0 mask 255.255.255.0 192.168.1.1
+Eliminar una ruta
+route delete 10.0.0.0
 
-6. ¿Por qué aparecen tantos adaptadores?
-En tu pantalla aparecen:
+Nota: Los comandos route add y route delete deben utilizarse con cuidado porque pueden afectar la conectividad de la computadora.
 
-Ethernet
-Adaptador de Ethernet Ethernet:
+8. pathping
 
-Estado de los medios: medios desconectados
+¿Qué es?
 
+pathping combina características de:
 
+ping + tracert
 
+Permite analizar la ruta hacia un destino y obtener estadísticas sobre pérdida de paquetes y latencia.
 
-Esto significa que Windows tiene un adaptador Ethernet, pero no está conectado mediante cable de red.
+Ejemplo
+pathping google.com
 
-Local Area Connection* 8
-Estado de los medios: medios desconectados
+¿Para qué sirve?
 
+Puede ayudar a detectar:
 
+Pérdida de paquetes.
+Latencia.
+Problemas en determinados saltos.
+Problemas entre nuestra red y un servidor.
+Diferencia entre comandos
+ping
 
+¿Tengo comunicación con el destino?
 
-Es otro adaptador de red virtual que Windows tiene registrado, pero actualmente está desconectado.
+tracert
 
-Local Area Connection* 10
-Igualmente:
+¿Por dónde pasan los paquetes?
 
-Estado de los medios: medios desconectados
+pathping
 
+¿Por dónde pasan los paquetes y dónde existe pérdida o latencia?
 
+9. hostname
 
+¿Qué es?
 
-Otro adaptador virtual que no está conectado actualmente.
+hostname muestra el nombre asignado a nuestra computadora.
 
-Wi-Fi
-Este es el que sí está funcionando:
+Ejemplo
+hostname
+Resultado
+DESKTOP-ABC123
 
-Adaptador de LAN inalámbrica Wi-Fi:
+Ese es el nombre del equipo.
 
+¿Para qué sirve?
 
+Es útil para:
 
+Identificar una computadora.
+Administración de equipos.
+Soporte técnico.
+Redes empresariales.
+Ejemplo
 
-Y contiene:
+Una empresa podría tener:
 
-IPv4:       192.168.18.172
-Máscara:    255.255.255.0
-Gateway:    192.168.18.1
+PC-VENTAS-01
+PC-VENTAS-02
+PC-CONTABILIDAD-01
+PC-RECEPCION-01
 
+Esto permite identificar fácilmente cada computadora.
 
+10. getmac
 
+¿Qué es?
 
-Por lo tanto, tu computadora está conectada a la red mediante Wi-Fi.
+getmac permite obtener las direcciones MAC de las interfaces de red de una computadora.
 
-Bluetooth Network Connection
-También aparece:
+Ejemplo
+getmac
+Resultado
+Physical Address
+-----------------
+A4-5E-60-12-34-56
+¿Qué es una MAC?
 
-Adaptador de Ethernet Bluetooth Network Connection:
+MAC significa:
 
-Estado de los medios: medios desconectados
+Media Access Control
 
+Es una dirección asociada a una interfaz de red.
 
+Una computadora puede tener varias interfaces:
 
+Wi-Fi       → MAC
+Ethernet    → MAC
+Bluetooth   → MAC
+Información más detallada
+getmac /v
 
-Es el adaptador de red asociado a Bluetooth y actualmente no está conectado como interfaz de red.
+Muestra información adicional sobre las interfaces de red.
 
-7. Resumen de TU configuración
-Según la imagen:
+🧠 Resumen rápido
+Comando	Función principal
+ipconfig	Ver configuración IP
+ping	Comprobar conectividad
+tracert	Ver la ruta hacia un destino
+netstat	Ver conexiones y puertos
+nslookup	Consultar DNS
+arp	Relacionar IP con MAC
+route	Consultar rutas de red
+pathping	Analizar ruta y pérdida de paquetes
+hostname	Ver nombre de la computadora
+getmac	Ver dirección MAC
+🔧 Ejemplo de diagnóstico de una computadora sin Internet
 
-┌───────────────────────────────────┐
-│        TU COMPUTADORA              │
-│                                   │
-│ Conexión: Wi-Fi                   │
-│                                   │
-│ IPv4:       192.168.18.172        │
-│ Máscara:    255.255.255.0         │
-│ Gateway:    192.168.18.1          │
-│ IPv6 local: fe80::...%5            │
-└─────────────────┬─────────────────┘
-                  │
-                  │ Wi-Fi
-                  ▼
-        ┌───────────────────┐
-        │      ROUTER       │
-        │   192.168.18.1    │
-        └─────────┬─────────┘
-                  │
-                  ▼
-               INTERNET
+Si una computadora dice "Conectado al Wi-Fi pero sin Internet", puedes seguir este orden:
 
+1. Verificar la configuración IP
+ipconfig
+2. Comprobar el router
+ping 192.168.1.1
+3. Comprobar Internet por IP
+ping 8.8.8.8
+4. Comprobar DNS
+nslookup google.com
+5. Comprobar la ruta
+tracert google.com
+6. Analizar pérdida de paquetes
+pathping google.com
+7. Revisar conexiones y puertos
+netstat -ano
+8. Revisar la tabla ARP
+arp -a
+9. Ver las rutas
+route print
+10. Identificar el equipo
+hostname
+11. Obtener la MAC
+getmac
+📌 Comandos que debes memorizar primero
 
+Si estás empezando en redes y soporte técnico, yo priorizaría estos:
 
-
-Lo más importante que puedes aprender de esta imagen
-Tu PC: 192.168.18.172
-Tu red: 192.168.18.0/24
-Tu router/gateway: 192.168.18.1
-Conexión activa: Wi-Fi
-Ethernet: desconectado
-
-Y un detalle importante: 192.168.18.172 es una IP privada, no es la IP pública con la que tu conexión aparece directamente en Internet.
+ipconfig
+ping
+tracert
+nslookup
+netstat
+arp -a
