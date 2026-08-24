@@ -1,0 +1,143 @@
+1. net user
+
+Muestra una lista de todos los usuarios locales registrados en la computadora.
+
+net user
+2. net user <usuario>
+
+Muestra información detallada sobre un usuario específico.
+
+net user <usuario>
+
+Ejemplo:
+
+net user laboratorio
+3. net user <usuario> <contraseña> /add
+
+Crea una nueva cuenta de usuario con una contraseña.
+
+net user <usuario> <contraseña> /add
+
+Ejemplo:
+
+net user laboratorio 123456 /add
+4. net user <usuario> /delete
+
+Elimina una cuenta de usuario local.
+
+net user <usuario> /delete
+
+Ejemplo:
+
+net user laboratorio /delete
+5. net user <usuario> <nueva_contraseña>
+
+Cambia la contraseña de un usuario existente.
+
+net user <usuario> <nueva_contraseña>
+
+Ejemplo:
+
+net user laboratorio 987654
+6. net user <usuario> /times:<días,horas>
+
+Establece los días y horarios durante los cuales el usuario puede iniciar sesión.
+
+net user <usuario> /times:<días,horas>
+
+Ejemplo:
+
+net user laboratorio /times:M-F,08:00-17:00
+
+Permite el inicio de sesión de lunes a viernes entre las 8:00 a. m. y las 5:00 p. m.
+
+7. net user <usuario> /active:yes
+
+Activa una cuenta de usuario.
+
+net user <usuario> /active:yes
+
+Ejemplo:
+
+net user laboratorio /active:yes
+8. net user <usuario> /active:no
+
+Desactiva una cuenta de usuario sin eliminarla.
+
+net user <usuario> /active:no
+
+Ejemplo:
+
+net user laboratorio /active:no
+9. net user <usuario> /fullname:"<nombre_completo>"
+
+Establece o modifica el nombre completo asociado a la cuenta.
+
+net user <usuario> /fullname:"<nombre_completo>"
+
+Ejemplo:
+
+net user laboratorio /fullname:"Usuario de Laboratorio"
+10. net user <usuario> /comment:"<descripción>"
+
+Agrega o modifica una descripción de la cuenta.
+
+net user <usuario> /comment:"<descripción>"
+
+Ejemplo:
+
+net user laboratorio /comment:"Cuenta utilizada para prácticas de CMD"
+11. net user <usuario> /passwordchg:yes
+
+Permite que el usuario pueda cambiar su propia contraseña.
+
+net user <usuario> /passwordchg:yes
+
+Ejemplo:
+
+net user laboratorio /passwordchg:yes
+12. net user <usuario> /passwordchg:no
+
+Impide que el usuario pueda cambiar su propia contraseña.
+
+net user <usuario> /passwordchg:no
+
+Ejemplo:
+
+net user laboratorio /passwordchg:no
+13. net user <usuario> /expires:<fecha>
+
+Establece una fecha de expiración para la cuenta.
+
+net user <usuario> /expires:<fecha>
+
+Ejemplo:
+
+net user laboratorio /expires:12/31/2026
+
+Después de la fecha establecida, la cuenta dejará de estar disponible para iniciar sesión.
+
+14. net user <usuario>
+
+Permite volver a consultar la información del usuario y comprobar los cambios realizados.
+
+net user <usuario>
+
+Ejemplo:
+
+net user laboratorio
+Resumen
+Comando	Función
+net user	Lista los usuarios locales
+net user <usuario>	Muestra información del usuario
+/add	Crea un usuario
+/delete	Elimina un usuario
+<nueva_contraseña>	Cambia la contraseña
+/times:	Establece horarios de inicio de sesión
+/active:yes	Activa una cuenta
+/active:no	Desactiva una cuenta
+/fullname:	Establece el nombre completo
+/comment:	Agrega una descripción
+/passwordchg:yes	Permite cambiar la contraseña
+/passwordchg:no	Impide cambiar la contraseña
+/expires:	Establece la fecha de expiración
